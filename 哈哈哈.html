@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社交媒体与友谊关系研究问卷 / Social Media & Friendship Research Survey</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #3498db;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 22px;
+        }
+        .language-toggle {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .language-toggle button {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+            margin-left: 5px;
+        }
+        .language-toggle button.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        .intro {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .question:hover {
+            background: #f0f8ff;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        input[type="text"], 
+        input[type="number"], 
+        select, 
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .likert-option {
+            text-align: center;
+            flex: 1;
+            padding: 5px;
+        }
+        .likert-option input {
+            margin-right: 5px;
+        }
+        .required {
+            color: #e74c3c;
+        }
+        button[type="submit"] {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            transition: background 0.3s;
+        }
+        button[type="submit"]:hover {
+            background: #2980b9;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .likert-scale {
+                flex-direction: column;
+            }
+            .likert-option {
+                margin-bottom: 10px;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="chinese">社交媒体与友谊关系研究问卷</h1>
+            <h1 class="english" style="display: none;">Social Media & Friendship Research Survey</h1>
+            <p class="chinese">感谢您参与本次研究！您的回答将帮助我们更好地理解社交媒体如何影响人际关系。</p>
+            <p class="english" style="display: none;">Thank you for participating in this research! Your responses will help us better understand how social media affects interpersonal relationships.</p>
+        </header>
+
+        <div class="language-toggle">
+            <button id="btn-chinese" class="active">中文</button>
+            <button id="btn-english">English</button>
+        </div>
+
+        <div class="intro chinese">
+            <p>本研究旨在探讨社交媒体使用与友谊质量之间的关系。问卷分为三个部分：基本信息、社交媒体使用习惯和对友谊的态度。完成问卷大约需要10-15分钟。所有数据将严格保密，仅用于学术研究。</p>
+        </div>
+        <div class="intro english" style="display: none;">
+            <p>This study aims to explore the relationship between social media use and friendship quality. The questionnaire consists of three parts: basic information, social media usage habits, and attitudes toward friendship. It takes about 10-15 minutes to complete. All data will be kept strictly confidential and used for academic research only.</p>
+        </div>
+
+        <form id="research-survey">
+            <!-- 第一部分：人口统计信息 -->
+            <div class="section">
+                <h2 class="chinese">第一部分：基本信息</h2>
+                <h2 class="english" style="display: none;">Part 1: Demographic Information</h2>
+                
+                <div class="question">
+                    <label class="chinese">1. 年龄 <span class="required">*</span></label>
+                    <label class="english" style="display: none;">1. Age <span class="required">*</span></label>
+                    <input type="number" name="age" min="18" max="30" required>
+                </div>
+                
+                <div class="question">
+                    <label class="chinese">2. 性别 <span class="required">*</span></label>
+                    <label class="english" style="display: none;">2. Gender <span class="required">*</span></label>
+                    <select name="gender" required>
+                        <option value="" selected disabled class="chinese">请选择</option>
+                        <option value="" selected disabled class="english" style="display: none;">Please select</option>
+                        <option value="male" class="chinese">男</option>
+                        <option value="male" class="english" style="display: none;">Male</option>
+                        <option value="female" class="chinese">女</option>
+                        <option value="female" class="english" style="display: none;">Female</option>
+                        <option value="other" class="chinese">其他</option>
+                        <option value="other" class="english" style="display: none;">Other</option>
+                        <option value="prefer_not_say" class="chinese">不愿透露</option>
+                        <option value="prefer_not_say" class="english" style="display: none;">Prefer not to say</option>
+                    </select>
+                </div>
+                
+                <div class="question">
+                    <label class="chinese">3. 专业/领域 <span class="required">*</span></label>
+                    <label class="english" style="display: none;">3. Major/Field of Study <span class="required">*</span></label>
+                    <input type="text" name="major" required>
+                </div>
+            </div>
+
+            <!-- 第二部分：社交媒体使用习惯 -->
+            <div class="section">
+                <h2 class="chinese">第二部分：社交媒体使用习惯</h2>
+                <h2 class="english" style="display: none;">Part 2: Social Media Usage Habits</h2>
+                
+                <div class="question">
+                    <label class="chinese">4. 您最常使用哪些社交应用？（可多选）<span class="required">*</span></label>
+                    <label class="english" style="display: none;">4. Which social media apps do you use most frequently? (Select all that apply)<span class="required">*</span></label>
+                    <div>
+                        <input type="checkbox" id="wechat" name="apps" value="wechat">
+                        <label for="wechat" class="chinese">微信</label>
+                        <label for="wechat" class="english" style="display: none;">WeChat</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="instagram" name="apps" value="instagram">
+                        <label for="instagram">Instagram</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="tiktok" name="apps" value="tiktok">
+                        <label for="tiktok" class="chinese">抖音/TikTok</label>
+                        <label for="tiktok" class="english" style="display: none;">TikTok</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="weibo" name="apps" value="weibo">
+                        <label for="weibo" class="chinese">微博</label>
+                        <label for="weibo" class="english" style="display: none;">Weibo</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="other_app" name="apps" value="other">
+                        <label for="other_app" class="chinese">其他</label>
+                        <label for="other_app" class="english" style="display: none;">Other</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="chinese">5. 您平均每天花在社交媒体上的时间大约是？<span class="required">*</span></label>
+                    <label class="english" style="display: none;">5. On average, how much time do you spend on social media daily?<span class="required">*</span></label>
+                    <select name="usage_time" required>
+                        <option value="" selected disabled class="chinese">请选择</option>
+                        <option value="" selected disabled class="english" style="display: none;">Please select</option>
+                        <option value="less_than_1" class="chinese">少于1小时</option>
+                        <option value="less_than_1" class="english" style="display: none;">Less than 1 hour</option>
+                        <option value="1-2" class="chinese">1-2小时</option>
+                        <option value="1-2" class="english" style="display: none;">1-2 hours</option>
+                        <option value="2-4" class="chinese">2-4小时</option>
+                        <option value="2-4" class="english" style="display: none;">2-4 hours</option>
+                        <option value="4-6" class="chinese">4-6小时</option>
+                        <option value="4-6" class="english" style="display: none;">4-6 hours</option>
+                        <option value="more_than_6" class="chinese">6小时以上</option>
+                        <option value="more_than_6" class="english" style="display: none;">More than 6 hours</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 第三部分：对友谊的态度 -->
+            <div class="section">
+                <h2 class="chinese">第三部分：对友谊的态度</h2>
+                <h2 class="english" style="display: none;">Part 3: Attitudes Toward Friendship</h2>
+                
+                <div class="question">
+                    <label class="chinese">6. 请表明您对以下陈述的同意程度：<span class="required">*</span></label>
+                    <label class="english" style="display: none;">6. Please indicate your level of agreement with the following statements:<span class="required">*</span></label>
+                    
+                    <div class="statement">
+                        <p class="chinese">我觉得线上交流和面对面一样亲近。</p>
+                        <p class="english" style="display: none;">I feel online communication is as intimate as face-to-face interaction.</p>
+                        
+                        <div class="likert-scale">
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_1" value="1" required>
+                                <label for="q6_1_1" class="chinese">非常不同意</label>
+                                <label for="q6_1_1" class="english" style="display: none;">Strongly disagree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_2" value="2">
+                                <label for="q6_1_2" class="chinese">不同意</label>
+                                <label for="q6_1_2" class="english" style="display: none;">Disagree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_3" value="3">
+                                <label for="q6_1_3" class="chinese">中立</label>
+                                <label for="q6_1_3" class="english" style="display: none;">Neutral</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_4" value="4">
+                                <label for="q6_1_4" class="chinese">同意</label>
+                                <label for="q6_1_4" class="english" style="display: none;">Agree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_5" value="5">
+                                <label for="q6_1_5" class="chinese">非常同意</label>
+                                <label for="q6_1_5" class="english" style="display: none;">Strongly agree</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="statement">
+                        <p class="chinese">社交媒体帮助我维持了与朋友的联系。</p>
+                        <p class="english" style="display: none;">Social media helps me maintain connections with friends.</p>
+                        
+                        <div class="likert-scale">
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_1" value="1" required>
+                                <label for="q6_2_1" class="chinese">非常不同意</label>
+                                <label for="q6_2_1" class="english" style="display: none;">Strongly disagree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_2" value="2">
+                                <label for="q6_2_2" class="chinese">不同意</label>
+                                <label for="q6_2_2" class="english" style="display: none;">Disagree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_3" value="3">
+                                <label for="q6_2_3" class="chinese">中立</label>
+                                <label for="q6_2_3" class="english" style="display: none;">Neutral</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_4" value="4">
+                                <label for="q6_2_4" class="chinese">同意</label>
+                                <label for="q6_2_4" class="english" style="display: none;">Agree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_5" value="5">
+                                <label for="q6_2_5" class="chinese">非常同意</label>
+                                <label for="q6_2_5" class="english" style="display: none;">Strongly agree</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="chinese">提交问卷</button>
+            <button type="submit" class="english" style="display: none;">Submit Survey</button>
+        </form>
+
+        <footer>
+            <p class="chinese">本研究遵循学术伦理规范，您的数据将严格保密。如有疑问，请联系：research@university.edu</p>
+            <p class="english" style="display: none;">This study follows academic ethical guidelines, and your data will be kept strictly confidential. For questions, please contact: research@university.edu</p>
+        </footer>
+    </div>
+
+    <script>
+        // 语言切换功能
+        document.getElementById('btn-chinese').addEventListener('click', function() {
+            toggleLanguage('chinese');
+        });
+        
+        document.getElementById('btn-english').addEventListener('click', function() {
+            toggleLanguage('english');
+        });
+        
+        function toggleLanguage(lang) {
+            // 切换按钮活跃状态
+            document.getElementById('btn-chinese').classList.toggle('active', lang === 'chinese');
+            document.getElementById('btn-english').classList.toggle('active', lang === 'english');
+            
+            // 显示/隐藏对应语言元素
+            document.querySelectorAll('.chinese').forEach(el => {
+                el.style.display = lang === 'chinese' ? 'block' : 'none';
+            });
+            
+            document.querySelectorAll('.english').forEach(el => {
+                el.style.display = lang === 'english' ? 'block' : 'none';
+            });
+            
+            // 处理select选项的显示
+            document.querySelectorAll('select option').forEach(option => {
+                if (option.textContent.includes('请选择') || option.textContent.includes('Please select')) {
+                    option.style.display = 'block';
+                }
+            });
+        }
+        
+        // 表单提交处理
+        document.getElementById('research-survey').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感谢您完成问卷！您的回答已提交。\nThank you for completing the survey! Your responses have been submitted.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
