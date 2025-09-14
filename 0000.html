@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社交媒体与友谊关系研究问卷 / Social Media & Friendship Research Survey</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #3498db;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 22px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin: 20px 0 10px;
+        }
+        .language-toggle {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .language-toggle button {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+            margin-left: 5px;
+        }
+        .language-toggle button.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        .intro {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .question:hover {
+            background: #f0f8ff;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        input[type="text"], 
+        input[type="number"], 
+        select, 
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .likert-option {
+            text-align: center;
+            flex: 1;
+            padding: 5px;
+        }
+        .likert-option input {
+            margin-right: 5px;
+        }
+        .required {
+            color: #e74c3c;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        /* 结果页面样式 */
+        #results-section {
+            display: none;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #3498db;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .likert-scale {
+                flex-direction: column;
+            }
+            .likert-option {
+                margin-bottom: 10px;
+                text-align: left;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 导航标签 */
+        .tab-navigation {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .tab-button {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+        .tab-button.active {
+            background: #3498db;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="chinese">社交媒体与友谊关系研究问卷</h1>
+            <h1 class="english" style="display: none;">Social Media & Friendship Research Survey</h1>
+            <p class="chinese">感谢您参与本次研究！您的回答将帮助我们更好地理解社交媒体如何影响人际关系。</p>
+            <p class="english" style="display: none;">Thank you for participating in this research! Your responses will help us better understand how social media affects interpersonal relationships.</p>
+        </header>
+
+        <div class="language-toggle">
+            <button id="btn-chinese" class="active">中文</button>
+            <button id="btn-english">English</button>
+        </div>
+
+        <div class="intro chinese">
+            <p>本研究旨在探讨社交媒体使用与友谊质量之间的关系。问卷分为三个部分：基本信息、社交媒体使用习惯和对友谊的态度。完成问卷大约需要10-15分钟。所有数据将严格保密，仅用于学术研究。</p>
+        </div>
+        <div class="intro english" style="display: none;">
+            <p>This study aims to explore the relationship between social media use and friendship quality. The questionnaire consists of three parts: basic information, social media usage habits, and attitudes toward friendship. It takes about 10-15 minutes to complete. All data will be kept strictly confidential and used for academic research only.</p>
+        </div>
+
+        <div class="tab-navigation">
+            <button class="tab-button active" data-tab="survey-form" id="tab-survey">
+                <span class="chinese">填写问卷</span>
+                <span class="english" style="display: none;">Take Survey</span>
+            </button>
+            <button class="tab-button" data-tab="results-section" id="tab-results">
+                <span class="chinese">查看结果</span>
+                <span class="english" style="display: none;">View Results</span>
+            </button>
+        </div>
+
+        <form id="research-survey" class="tab-content active">
+            <!-- 第一部分：人口统计信息 -->
+            <div class="section">
+                <h2 class="chinese">第一部分：基本信息</h2>
+                <h2 class="english" style="display: none;">Part 1: Demographic Information</h2>
+                
+                <div class="question">
+                    <label class="chinese">1. 年龄 <span class="required">*</span></label>
+                    <label class="english" style="display: none;">1. Age <span class="required">*</span></label>
+                    <input type="number" name="age" min="18" max="30" required>
+                </div>
+                
+                <div class="question">
+                    <label class="chinese">2. 性别 <span class="required">*</span></label>
+                    <label class="english" style="display: none;">2. Gender <span class="required">*</span></label>
+                    <select name="gender" required>
+                        <option value="" selected disabled class="chinese">请选择</option>
+                        <option value="" selected disabled class="english" style="display: none;">Please select</option>
+                        <option value="male" class="chinese">男</option>
+                        <option value="male" class="english" style="display: none;">Male</option>
+                        <option value="female" class="chinese">女</option>
+                        <option value="female" class="english" style="display: none;">Female</option>
+                        <option value="other" class="chinese">其他</option>
+                        <option value="other" class="english" style="display: none;">Other</option>
+                        <option value="prefer_not_say" class="chinese">不愿透露</option>
+                        <option value="prefer_not_say" class="english" style="display: none;">Prefer not to say</option>
+                    </select>
+                </div>
+                
+                <div class="question">
+                    <label class="chinese">3. 专业/领域 <span class="required">*</span></label>
+                    <label class="english" style="display: none;">3. Major/Field of Study <span class="required">*</span></label>
+                    <input type="text" name="major" required>
+                </div>
+            </div>
+
+            <!-- 第二部分：社交媒体使用习惯 -->
+            <div class="section">
+                <h2 class="chinese">第二部分：社交媒体使用习惯</h2>
+                <h2 class="english" style="display: none;">Part 2: Social Media Usage Habits</h2>
+                
+                <div class="question">
+                    <label class="chinese">4. 您最常使用哪些社交应用？（可多选）<span class="required">*</span></label>
+                    <label class="english" style="display: none;">4. Which social media apps do you use most frequently? (Select all that apply)<span class="required">*</span></label>
+                    <div>
+                        <input type="checkbox" id="wechat" name="apps" value="wechat">
+                        <label for="wechat" class="chinese">微信</label>
+                        <label for="wechat" class="english" style="display: none;">WeChat</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="instagram" name="apps" value="instagram">
+                        <label for="instagram">Instagram</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="tiktok" name="apps" value="tiktok">
+                        <label for="tiktok" class="chinese">抖音/TikTok</label>
+                        <label for="tiktok" class="english" style="display: none;">TikTok</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="weibo" name="apps" value="weibo">
+                        <label for="weibo" class="chinese">微博</label>
+                        <label for="weibo" class="english" style="display: none;">Weibo</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="other_app" name="apps" value="other">
+                        <label for="other_app" class="chinese">其他</label>
+                        <label for="other_app" class="english" style="display: none;">Other</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label class="chinese">5. 您平均每天花在社交媒体上的时间大约是？<span class="required">*</span></label>
+                    <label class="english" style="display: none;">5. On average, how much time do you spend on social media daily?<span class="required">*</span></label>
+                    <select name="usage_time" required>
+                        <option value="" selected disabled class="chinese">请选择</option>
+                        <option value="" selected disabled class="english" style="display: none;">Please select</option>
+                        <option value="less_than_1" class="chinese">少于1小时</option>
+                        <option value="less_than_1" class="english" style="display: none;">Less than 1 hour</option>
+                        <option value="1-2" class="chinese">1-2小时</option>
+                        <option value="1-2" class="english" style="display: none;">1-2 hours</option>
+                        <option value="2-4" class="chinese">2-4小时</option>
+                        <option value="2-4" class="english" style="display: none;">2-4 hours</option>
+                        <option value="4-6" class="chinese">4-6小时</option>
+                        <option value="4-6" class="english" style="display: none;">4-6 hours</option>
+                        <option value="more_than_6" class="chinese">6小时以上</option>
+                        <option value="more_than_6" class="english" style="display: none;">More than 6 hours</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 第三部分：对友谊的态度 -->
+            <div class="section">
+                <h2 class="chinese">第三部分：对友谊的态度</h2>
+                <h2 class="english" style="display: none;">Part 3: Attitudes Toward Friendship</h2>
+                
+                <div class="question">
+                    <label class="chinese">6. 请表明您对以下陈述的同意程度：<span class="required">*</span></label>
+                    <label class="english" style="display: none;">6. Please indicate your level of agreement with the following statements:<span class="required">*</span></label>
+                    
+                    <div class="statement">
+                        <p class="chinese">我觉得线上交流和面对面一样亲近。</p>
+                        <p class="english" style="display: none;">I feel online communication is as intimate as face-to-face interaction.</p>
+                        
+                        <div class="likert-scale">
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_1" value="1" required>
+                                <label for="q6_1_1" class="chinese">非常不同意</label>
+                                <label for="q6_1_1" class="english" style="display: none;">Strongly disagree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_2" value="2">
+                                <label for="q6_1_2" class="chinese">不同意</label>
+                                <label for="q6_1_2" class="english" style="display: none;">Disagree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_3" value="3">
+                                <label for="q6_1_3" class="chinese">中立</label>
+                                <label for="q6_1_3" class="english" style="display: none;">Neutral</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_4" value="4">
+                                <label for="q6_1_4" class="chinese">同意</label>
+                                <label for="q6_1_4" class="english" style="display: none;">Agree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_1" id="q6_1_5" value="5">
+                                <label for="q6_1_5" class="chinese">非常同意</label>
+                                <label for="q6_1_5" class="english" style="display: none;">Strongly agree</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="statement">
+                        <p class="chinese">社交媒体帮助我维持了与朋友的联系。</p>
+                        <p class="english" style="display: none;">Social media helps me maintain connections with friends.</p>
+                        
+                        <div class="likert-scale">
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_1" value="1" required>
+                                <label for="q6_2_1" class="chinese">非常不同意</label>
+                                <label for="q6_2_1" class="english" style="display: none;">Strongly disagree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_2" value="2">
+                                <label for="q6_2_2" class="chinese">不同意</label>
+                                <label for="q6_2_2" class="english" style="display: none;">Disagree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_3" value="3">
+                                <label for="q6_2_3" class="chinese">中立</label>
+                                <label for="q6_2_3" class="english" style="display: none;">Neutral</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_4" value="4">
+                                <label for="q6_2_4" class="chinese">同意</label>
+                                <label for="q6_2_4" class="english" style="display: none;">Agree</label>
+                            </div>
+                            <div class="likert-option">
+                                <input type="radio" name="q6_2" id="q6_2_5" value="5">
+                                <label for="q6_2_5" class="chinese">非常同意</label>
+                                <label for="q6_2_5" class="english" style="display: none;">Strongly agree</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="chinese">提交问卷</button>
+            <button type="submit" class="english" style="display: none;">Submit Survey</button>
+        </form>
+
+        <!-- 结果展示区域 -->
+        <div id="results-section" class="tab-content">
+            <h2 class="chinese">问卷结果统计</h2>
+            <h2 class="english" style="display: none;">Survey Results</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-responses">0</div>
+                    <div class="stat-label chinese">总参与人数</div>
+                    <div class="stat-label english" style="display: none;">Total Responses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avg-age">0</div>
+                    <div class="stat-label chinese">平均年龄</div>
+                    <div class="stat-label english" style="display: none;">Average Age</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="female-percent">0%</div>
+                    <div class="stat-label chinese">女性参与者</div>
+                    <div class="stat-label english" style="display: none;">Female Participants</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="male-percent">0%</div>
+                    <div class="stat-label chinese">男性参与者</div>
+                    <div class="stat-label english" style="display: none;">Male Participants</div>
+                </div>
+            </div>
+            
+            <h3 class="chinese">性别分布</h3>
+            <h3 class="english" style="display: none;">Gender Distribution</h3>
+            <div class="chart-container">
+                <canvas id="gender-chart"></canvas>
+            </div>
+            
+            <h3 class="chinese">社交媒体使用时间分布</h3>
+            <h3 class="english" style="display: none;">Social Media Usage Time</h3>
+            <div class="chart-container">
+                <canvas id="usage-time-chart"></canvas>
+            </div>
+            
+            <h3 class="chinese">最常用社交应用</h3>
+            <h3 class="english" style="display: none;">Most Used Social Apps</h3>
+            <div class="chart-container">
+                <canvas id="apps-chart"></canvas>
+            </div>
+            
+            <h3 class="chinese">"线上交流与面对面交流亲近程度"态度分布</h3>
+            <h3 class="english" style="display: none;">"Online vs Face-to-Face Intimacy" Attitudes</h3>
+            <div class="chart-container">
+                <canvas id="q6_1-chart"></canvas>
+            </div>
+            
+            <h3 class="chinese">"社交媒体帮助维持朋友联系"态度分布</h3>
+            <h3 class="english" style="display: none;">"Social Media Helps Maintain Connections" Attitudes</h3>
+            <div class="chart-container">
+                <canvas id="q6_2-chart"></canvas>
+            </div>
+            
+            <button id="back-to-survey" class="chinese">返回填写问卷</button>
+            <button id="back-to-survey" class="english" style="display: none;">Back to Survey</button>
+        </div>
+
+        <footer>
+            <p class="chinese">本研究遵循学术伦理规范，您的数据将严格保密。如有疑问，请联系：research@university.edu</p>
+            <p class="english" style="display: none;">This study follows academic ethical guidelines, and your data will be kept strictly confidential. For questions, please contact: research@university.edu</p>
+        </footer>
+    </div>
+
+    <script>
+        // 存储问卷数据的键名
+        const STORAGE_KEY = 'social_media_friendship_survey_data';
+        
+        // 初始化图表变量
+        let genderChart, usageTimeChart, appsChart, q6_1Chart, q6_2Chart;
+        
+        // 语言切换功能
+        document.getElementById('btn-chinese').addEventListener('click', function() {
+            toggleLanguage('chinese');
+            updateChartsLanguage('chinese');
+        });
+        
+        document.getElementById('btn-english').addEventListener('click', function() {
+            toggleLanguage('english');
+            updateChartsLanguage('english');
+        });
+        
+        function toggleLanguage(lang) {
+            // 切换按钮活跃状态
+            document.getElementById('btn-chinese').classList.toggle('active', lang === 'chinese');
+            document.getElementById('btn-english').classList.toggle('active', lang === 'english');
+            
+            // 显示/隐藏对应语言元素
+            document.querySelectorAll('.chinese').forEach(el => {
+                el.style.display = lang === 'chinese' ? 'block' : 'none';
+            });
+            
+            document.querySelectorAll('.english').forEach(el => {
+                el.style.display = lang === 'english' ? 'block' : 'none';
+            });
+            
+            // 处理select选项的显示
+            document.querySelectorAll('select option').forEach(option => {
+                if (option.textContent.includes('请选择') || option.textContent.includes('Please select')) {
+                    option.style.display = 'block';
+                }
+            });
+        }
+        
+        // 标签页切换功能
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const tabName = this.getAttribute('data-tab');
+                
+                // 更新按钮状态
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // 更新内容显示
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabName).classList.add('active');
+                
+                // 如果切换到结果页，更新图表
+                if (tabName === 'results-section') {
+                    updateResults();
+                }
+            });
+        });
+        
+        // 返回问卷按钮
+        document.getElementById('back-to-survey').addEventListener('click', function() {
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('tab-survey').classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById('research-survey').classList.add('active');
+        });
+        
+        // 表单提交处理
+        document.getElementById('research-survey').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 收集表单数据
+            const formData = {
+                age: parseInt(this.age.value),
+                gender: this.gender.value,
+                major: this.major.value,
+                apps: Array.from(this.querySelectorAll('input[name="apps"]:checked')).map(cb => cb.value),
+                usage_time: this.usage_time.value,
+                q6_1: this.querySelector('input[name="q6_1"]:checked').value,
+                q6_2: this.querySelector('input[name="q6_2"]:checked').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            // 保存数据
+            saveResponse(formData);
+            
+            // 显示成功消息
+            alert('感谢您完成问卷！您的回答已提交。\nThank you for completing the survey! Your responses have been submitted.');
+            
+            // 重置表单
+            this.reset();
+            
+            // 切换到结果页面
+            document.getElementById('tab-results').click();
+        });
+        
+        // 保存问卷响应到localStorage
+        function saveResponse(data) {
+            let responses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            responses.push(data);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+        }
+        
+        // 从localStorage获取所有响应
+        function getResponses() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        }
+        
+        // 更新结果显示
+        function updateResults() {
+            const responses = getResponses();
+            const total = responses.length;
+            
+            // 更新统计卡片
+            document.getElementById('total-responses').textContent = total;
+            
+            if (total > 0) {
+                // 计算平均年龄
+                const avgAge = Math.round(responses.reduce((sum, r) => sum + r.age, 0) / total);
+                document.getElementById('avg-age').textContent = avgAge;
+                
+                // 计算性别百分比
+                const genderCounts = {};
+                responses.forEach(r => {
+                    genderCounts[r.gender] = (genderCounts[r.gender] || 0) + 1;
+                });
+                
+                const femalePercent = Math.round((genderCounts['female'] || 0) / total * 100);
+                const malePercent = Math.round((genderCounts['male'] || 0) / total * 100);
+                
+                document.getElementById('female-percent').textContent = `${femalePercent}%`;
+                document.getElementById('male-percent').textContent = `${malePercent}%`;
+                
+                // 更新图表
+                updateCharts(responses);
+            } else {
+                document.getElementById('avg-age').textContent = '0';
+                document.getElementById('female-percent').textContent = '0%';
+                document.getElementById('male-percent').textContent = '0%';
+                
+                // 清除图表数据
+                clearCharts();
+            }
+        }
+        
+        // 更新所有图表
+        function updateCharts(responses) {
+            updateGenderChart(responses);
+            updateUsageTimeChart(responses);
+            updateAppsChart(responses);
+            updateQuestionChart(responses, 'q6_1', 'q6_1-chart');
+            updateQuestionChart(responses, 'q6_2', 'q6_2-chart');
+        }
+        
+        // 清除图表数据
+        function clearCharts() {
+            const chartIds = ['gender-chart', 'usage-time-chart', 'apps-chart', 'q6_1-chart', 'q6_2-chart'];
+            chartIds.forEach(id => {
+                const canvas = document.getElementById(id);
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            });
+        }
+        
+        // 更新性别分布图表
+        function updateGenderChart(responses) {
+            const genderCounts = {
+                'male': 0,
+                'female': 0,
+                'other': 0,
+                'prefer_not_say': 0
+            };
+            
+            responses.forEach(r => {
+                genderCounts[r.gender] = (genderCounts[r.gender] || 0) + 1;
+            });
+            
+            const data = {
+                labels: [
+                    document.querySelector('.chinese') ? ['男', '女', '其他', '不愿透露'] : ['Male', 'Female', 'Other', 'Prefer not to say']
+                ][0],
+                datasets: [{
+                    data: [genderCounts.male, genderCounts.female, genderCounts.other, genderCounts.prefer_not_say],
+                    backgroundColor: ['#3498db', '#e74c3c', '#2ecc71', '#f39c12']
+                }]
+            };
+            
+            if (genderChart) {
+                genderChart.data = data;
+                genderChart.update();
+            } else {
+                genderChart = new Chart(document.getElementById('gender-chart'), {
+                    type: 'pie',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right'
+                            },
+                            title: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // 更新使用时间分布图表
+        function updateUsageTimeChart(responses) {
+            const usageTimeCounts = {
+                'less_than_1': 0,
+                '1-2': 0,
+                '2-4': 0,
+                '4-6': 0,
+                'more_than_6': 0
+            };
+            
+            responses.forEach(r => {
+                usageTimeCounts[r.usage_time] = (usageTimeCounts[r.usage_time] || 0) + 1;
+            });
+            
+            const isChinese = document.querySelector('.chinese').style.display !== 'none';
+            
+            const data = {
+                labels: isChinese ? 
+                    ['少于1小时', '1-2小时', '2-4小时', '4-6小时', '6小时以上'] :
+                    ['Less than 1 hour', '1-2 hours', '2-4 hours', '4-6 hours', 'More than 6 hours'],
+                datasets: [{
+                    label: isChinese ? '人数' : 'Count',
+                    data: [
+                        usageTimeCounts['less_than_1'],
+                        usageTimeCounts['1-2'],
+                        usageTimeCounts['2-4'],
+                        usageTimeCounts['4-6'],
+                        usageTimeCounts['more_than_6']
+                    ],
+                    backgroundColor: '#3498db'
+                }]
+            };
+            
+            if (usageTimeChart) {
+                usageTimeChart.data = data;
+                usageTimeChart.update();
+            } else {
+                usageTimeChart = new Chart(document.getElementById('usage-time-chart'), {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // 更新应用使用情况图表
+        function updateAppsChart(responses) {
+            const appCounts = {
+                'wechat': 0,
+                'instagram': 0,
+                'tiktok': 0,
+                'weibo': 0,
+                'other': 0
+            };
+            
+            responses.forEach(r => {
+                r.apps.forEach(app => {
+                    appCounts[app] = (appCounts[app] || 0) + 1;
+                });
+            });
+            
+            const isChinese = document.querySelector('.chinese').style.display !== 'none';
+            
+            const data = {
+                labels: isChinese ? 
+                    ['微信', 'Instagram', '抖音/TikTok', '微博', '其他'] :
+                    ['WeChat', 'Instagram', 'TikTok', 'Weibo', 'Other'],
+                datasets: [{
+                    label: isChinese ? '使用人数' : 'Users',
+                    data: [
+                        appCounts['wechat'],
+                        appCounts['instagram'],
+                        appCounts['tiktok'],
+                        appCounts['weibo'],
+                        appCounts['other']
+                    ],
+                    backgroundColor: [
+                        '#07C160', // 微信绿
+                        '#E1306C', // Instagram粉
+                        '#000000', // TikTok黑
+                        '#E6162D', // 微博红
+                        '#95A5A6'  // 其他灰
+                    ]
+                }]
+            };
+            
+            if (appsChart) {
+                appsChart.data = data;
+                appsChart.update();
+            } else {
+                appsChart = new Chart(document.getElementById('apps-chart'), {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // 更新问题回答分布图表
+        function updateQuestionChart(responses, questionId, canvasId) {
+            const answerCounts = {
+                '1': 0,
+                '2': 0,
+                '3': 0,
+                '4': 0,
+                '5': 0
+            };
+            
+            responses.forEach(r => {
+                answerCounts[r[questionId]] = (answerCounts[r[questionId]] || 0) + 1;
+            });
+            
+            const isChinese = document.querySelector('.chinese').style.display !== 'none';
+            
+            const data = {
+                labels: isChinese ? 
+                    ['非常不同意', '不同意', '中立', '同意', '非常同意'] :
+                    ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'],
+                datasets: [{
+                    label: isChinese ? '人数' : 'Count',
+                    data: [
+                        answerCounts['1'],
+                        answerCounts['2'],
+                        answerCounts['3'],
+                        answerCounts['4'],
+                        answerCounts['5']
+                    ],
+                    backgroundColor: [
+                        '#e74c3c', // 红
+                        '#f39c12', // 橙
+                        '#f1c40f', // 黄
+                        '#2ecc71', // 绿
+                        '#3498db'  // 蓝
+                    ]
+                }]
+            };
+            
+            let chart;
+            if (canvasId === 'q6_1-chart' && q6_1Chart) {
+                chart = q6_1Chart;
+            } else if (canvasId === 'q6_2-chart' && q6_2Chart) {
+                chart = q6_2Chart;
+            }
+            
+            if (chart) {
+                chart.data = data;
+                chart.update();
+            } else {
+                const newChart = new Chart(document.getElementById(canvasId), {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                if (canvasId === 'q6_1-chart') {
+                    q6_1Chart = newChart;
+                } else if (canvasId === 'q6_2-chart') {
+                    q6_2Chart = newChart;
+                }
+            }
+        }
+        
+        // 更新图表语言
+        function updateChartsLanguage(lang) {
+            const responses = getResponses();
+            if (responses.length > 0) {
+                updateCharts(responses);
+            }
+        }
+        
+        // 初始化页面
+        toggleLanguage('chinese');
+    </script>
+</body>
+</html>
